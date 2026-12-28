@@ -6,7 +6,7 @@ The site moved from Vercel to Cloudflare Pages in November 2026 after Vercel's f
 
 1. `scripts/notion-snapshot.mjs` pulls the products, events and blog databases once and saves them to `.notion-snapshot/`. It downloads every photo and writes resized WebP files to `public/photos/` (`<hash>.webp` at 1200px, plus `-w256` and `-w600`). Unchanged photos are skipped.
 2. `next build` (`output: 'export'`) renders every page to `out/` from the snapshot.
-3. `scripts/write-cloudflare-files.mjs` adds `out/_redirects` (removed products) and `out/_headers` (photo caching).
+3. `scripts/write-cloudflare-files.mjs` adds `out/_redirects` (removed products and retired pages) and `out/_headers` (photo caching, and noindex on the `pages.dev` copy).
 4. `.github/workflows/deploy-cloudflare.yml` runs all of that and uploads `out/` plus `functions/` with Wrangler.
 
 Data refreshes when:

@@ -17,6 +17,8 @@ import { PromoBanner } from "@/components/PromoBanner"
 
 export const revalidate = 3600
 
+const HERO_IMAGE = "/images/hero.webp"
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -56,6 +58,16 @@ export default async function Home() {
   return (
     <>
       <JsonLd data={jsonLd} />
+      {/* The hero photo only shows from the lg breakpoint, so only those screens preload it.
+          The image itself is lazy, which keeps phones from downloading it while hidden. */}
+      <link
+        rel="preload"
+        as="image"
+        href={HERO_IMAGE}
+        type="image/webp"
+        media="(min-width: 1024px)"
+        fetchPriority="high"
+      />
       <div className="space-y-16">
         <PromoBanner />
         {/* Hero Section */}
@@ -113,12 +125,11 @@ export default async function Home() {
               itself has no border or card background (owner decision, VMC-22). */}
           <div className="hidden lg:block flex-1 relative min-h-96 overflow-hidden rounded-2xl">
             <Image
-              src="/images/hero.jpg"
+              src={HERO_IMAGE}
               alt="Vegan Moto Club riders on a Ducati motorcycle with a Protect Animals sign at an animal rights rally"
               fill
               className="object-cover"
-              priority
-              sizes="(min-width: 1024px) 50vw, 100vw"
+              loading="lazy"
             />
           </div>
         </div>
