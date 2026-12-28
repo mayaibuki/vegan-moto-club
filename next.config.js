@@ -3,7 +3,7 @@
 // of. Data comes from the Notion snapshot (scripts/notion-snapshot.mjs) and is
 // refreshed by rebuilding (.github/workflows/deploy-cloudflare.yml).
 //
-// Redirects for removed products are written to out/_redirects by
+// Redirects for removed products and retired pages are written to out/_redirects by
 // scripts/write-cloudflare-files.mjs, since a static export cannot redirect.
 
 /** @type {import('next').NextConfig} */
